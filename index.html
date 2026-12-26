@@ -59,6 +59,23 @@ body.light .bg-gl{opacity:.38}
 body.light .bg-grid{opacity:.28}
 body.light .orb{opacity:.25;mix-blend-mode:normal}
 
+/* ===== TOP APP DOWNLOAD BAR ===== */
+.app-bar{background:linear-gradient(90deg,#151a33 0%,#1b2142 50%,#161b36 100%);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.app-bar:before{content:"";position:absolute;inset:0;background:radial-gradient(500px 120px at 20% 0%,rgba(124,58,237,.25),transparent 70%),radial-gradient(400px 120px at 85% 100%,rgba(56,189,248,.18),transparent 70%);pointer-events:none}
+body.light .app-bar{background:linear-gradient(90deg,#eef2fb,#e6ebfa 50%,#eef2fb)}
+.app-bar-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0}
+.app-bar-left{display:flex;align-items:center;gap:12px;min-width:0}
+.app-dot{width:12px;height:12px;border-radius:50%;background:#34d399;box-shadow:0 0 0 5px rgba(52,211,153,.15),0 0 14px #34d399;flex:0 0 auto}
+.app-bar-title{font-weight:800;font-size:16px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.app-download{display:inline-flex;align-items:center;gap:9px;padding:11px 22px;border-radius:99px;font-weight:800;font-size:14px;color:#fff;white-space:nowrap;
+  background:linear-gradient(120deg,#8b5cf6,#6366f1 45%,#38bdf8);border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 8px 26px rgba(99,102,241,.5);transition:.25s;position:relative;overflow:hidden;flex:0 0 auto}
+.app-download svg{width:18px;height:18px;flex:0 0 auto;position:relative;z-index:1}
+.app-download:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.28) 50%,transparent 80%);transform:translateX(-130%);transition:.6s}
+.app-download:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(99,102,241,.7)}
+.app-download:hover:before{transform:translateX(130%)}
+.app-download:active{transform:translateY(-1px)}
+
 /* header */
 header{position:sticky;top:0;z-index:100;background:var(--head-bg);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border-bottom:1px solid var(--line)}
 .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -377,6 +394,9 @@ html.js .reveal.no-anim{opacity:1;transform:none;transition:none}
   .container{width:min(100% - 28px,620px)}
   .nav{height:68px}
   .nav-cta{display:none}
+  .app-bar-inner{padding:9px 0}
+  .app-bar-title{font-size:14px}
+  .app-download{padding:10px 16px;font-size:13px}
   .nav-links{display:none;position:absolute;left:14px;right:14px;top:76px;flex-direction:column;align-items:stretch;padding:12px;border-radius:20px;
     background:linear-gradient(180deg,var(--card-a),var(--card-b));box-shadow:0 28px 70px rgba(0,0,0,.65);border:1px solid var(--line);gap:4px}
   .nav-links.open{display:flex;animation:menuDrop .22s ease}
@@ -469,6 +489,20 @@ html.js .reveal.no-anim{opacity:1;transform:none;transition:none}
   </div>
 </div>
 
+<!-- ===== TOP APP DOWNLOAD BAR ===== -->
+<div class="app-bar">
+  <div class="container app-bar-inner">
+    <div class="app-bar-left">
+      <span class="app-dot" aria-hidden="true"></span>
+      <span class="app-bar-title">Dark Zone App</span>
+    </div>
+    <a class="app-download" href="https://somu.unaux.com/DARKZONE.apk" download aria-label="Download Dark Zone APK">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Download APK
+    </a>
+  </div>
+</div>
+
 <header>
   <div class="container nav">
     <a class="brand" href="#home" aria-label="Dark Zone home">
@@ -551,14 +585,14 @@ html.js .reveal.no-anim{opacity:1;transform:none;transition:none}
       <span class="shine" aria-hidden="true"></span>
       <span class="inst-no">02</span>
       <span class="inst-logo-wrap">
-        <img class="inst-logo-img" data-logo="nd" src="logo-nd.png" alt="NEXT DARK logo">
+        <img class="inst-logo-img" data-logo="nd" src="logo-nd.png" alt="DARK TOPPER logo">
         <span class="inst-logo" aria-hidden="true">ND</span>
       </span>
       <span class="inst-info">
-        <span class="inst-meta"><h3> DARK TOPPERS</h3><span class="free-pill">Free</span></span>
+        <span class="inst-meta"><h3>NEXT DARK</h3><span class="free-pill">Free</span></span>
         <span class="desc">All Next Topper Batches Here<small>Next Toppers batches — free access</small></span>
       </span>
-      <span class="inst-go">Open  DARK TOPPERS <span class="arrow">→</span></span>
+      <span class="inst-go">Open DARK TOPPER <span class="arrow">→</span></span>
     </a>
 
     <a class="inst reveal" style="--accent:#ef6a6a" href="https://satyam.unaux.com/M" target="_blank" rel="noopener noreferrer">
